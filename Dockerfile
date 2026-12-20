@@ -11,7 +11,7 @@ COPY --chmod=0755 entrypoint.sh /entrypoint.sh
 LABEL org.opencontainers.image.title="openvpn-client" \
       org.opencontainers.image.description="Minimal OpenVPN client for containers and Kubernetes pods" \
       org.opencontainers.image.source="https://github.com/MaximeWewer/openvpn-client-docker" \
-      org.opencontainers.image.licenses="MIT" \
+      org.opencontainers.image.licenses="Apache-2.0" \
       org.opencontainers.image.version="${VERSION}"
 
 # Root inside the container: the tunnel device and its routes need NET_ADMIN, the device node needs MKNOD.
