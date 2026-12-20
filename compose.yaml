@@ -1,0 +1,21 @@
+# OpenVPN client, and a second container that shares its network to reach what is behind the VPN.
+#   docker compose up -d
+services:
+  vpn:
+    image: ghcr.io/maximewewer/openvpn-client-docker:latest # pin a version or a digest in production
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [NET_ADMIN, MKNOD]
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+    volumes:
+      - ./client.ovpn:/vpn/client.ovpn:ro
+
+  # Example: any container started with the network of "vpn" uses its routes.
+  # app:
+  #   image: curlimages/curl
+  #   network_mode: service:vpn
+  #   command: ["curl", "-s", "https://service.behind.vpn.example/"]
